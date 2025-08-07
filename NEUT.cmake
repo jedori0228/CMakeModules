@@ -36,7 +36,7 @@ if(NOT "${NEUTCONFIG}x" STREQUAL "NEUTCONFIG-NOTFOUNDx")
     find_package(NEUT)
 
     if(NEUT_FOUND)
-      add_library(NEUT::All INTERFACE IMPORTED)
+      #add_library(NEUT::All INTERFACE IMPORTED)
       #Any additional target options that we want to attach to the NEUT target can go here.
       string(REPLACE "." "" NEUT_SINGLE_VERSION ${NEUT_VERSION})
       set_target_properties(NEUT::All PROPERTIES 
@@ -44,7 +44,7 @@ if(NOT "${NEUTCONFIG}x" STREQUAL "NEUTCONFIG-NOTFOUNDx")
         INTERFACE_LINK_OPTIONS "-Wl,--allow-multiple-definition"
         INTERFACE_LINK_LIBRARIES NEUT::ReWeight)
 
-      set(NEUTReWeight_ENABLED TRUE)
+      #set(NEUTReWeight_ENABLED TRUE)
 
     endif()
   endif()
